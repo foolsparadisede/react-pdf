@@ -13,9 +13,7 @@ describe('node shouldBreak', () => {
         children: [],
         box: { top: 50, right: 0, bottom: 0, left: 0, height: 400, width: 200 },
       },
-      [],
-      1000,
-      [],
+      950,
     );
 
     expect(result).toEqual(false);
@@ -30,9 +28,7 @@ describe('node shouldBreak', () => {
         children: [],
         box: { top: 50, right: 0, bottom: 0, left: 0, height: 400, width: 200 },
       },
-      [],
-      1000,
-      [],
+      950,
     );
 
     expect(result).toEqual(true);
@@ -54,9 +50,7 @@ describe('node shouldBreak', () => {
           width: 200,
         },
       },
-      [],
-      1000,
-      [],
+      950,
     );
 
     expect(result).toEqual(false);
@@ -78,9 +72,7 @@ describe('node shouldBreak', () => {
           width: 200,
         },
       },
-      [],
-      1000,
-      [],
+      950,
     );
 
     expect(result).toEqual(true);
@@ -102,9 +94,7 @@ describe('node shouldBreak', () => {
           width: 200,
         },
       },
-      [],
-      1000,
-      [],
+      950,
     );
 
     expect(result).toEqual(true);
@@ -128,43 +118,7 @@ describe('node shouldBreak', () => {
           marginBottom: 0,
         },
       },
-      [
-        {
-          type: 'VIEW',
-          props: {},
-          style: {},
-          children: [],
-          box: {
-            top: 900,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            height: 200,
-            width: 200,
-            marginTop: 0,
-            marginBottom: 0,
-          },
-        },
-      ],
-      1000,
-      [
-        {
-          type: 'VIEW',
-          props: {},
-          style: {},
-          children: [],
-          box: {
-            top: 900,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            height: 200,
-            width: 200,
-            marginTop: 0,
-            marginBottom: 0,
-          },
-        },
-      ],
+      500,
     );
 
     expect(result).toEqual(true);
@@ -188,43 +142,7 @@ describe('node shouldBreak', () => {
           marginBottom: 0,
         },
       },
-      [
-        {
-          type: 'VIEW',
-          props: {},
-          style: {},
-          children: [],
-          box: {
-            top: 1100,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            height: 0,
-            width: 200,
-            marginTop: 200,
-            marginBottom: 0,
-          },
-        },
-      ],
-      1000,
-      [
-        {
-          type: 'VIEW',
-          props: {},
-          style: {},
-          children: [],
-          box: {
-            top: 900,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            height: 200,
-            width: 200,
-            marginTop: 0,
-            marginBottom: 0,
-          },
-        },
-      ],
+      500,
     );
 
     expect(result).toEqual(true);
@@ -248,26 +166,7 @@ describe('node shouldBreak', () => {
           marginBottom: 0,
         },
       },
-      [
-        {
-          type: 'VIEW',
-          props: {},
-          style: {},
-          children: [],
-          box: {
-            top: 900,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            height: 200,
-            width: 200,
-            marginTop: 0,
-            marginBottom: 0,
-          },
-        },
-      ],
-      1000,
-      [],
+      500,
     );
 
     expect(result).toEqual(false);
@@ -291,26 +190,7 @@ describe('node shouldBreak', () => {
           marginBottom: 0,
         },
       },
-      [
-        {
-          type: 'VIEW',
-          props: {},
-          style: {},
-          children: [],
-          box: {
-            top: 900,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            height: 100,
-            width: 200,
-            marginTop: 0,
-            marginBottom: 0,
-          },
-        },
-      ],
-      1000,
-      [],
+      500,
     );
 
     expect(result).toEqual(false);
@@ -334,26 +214,7 @@ describe('node shouldBreak', () => {
           marginBottom: 0,
         },
       },
-      [
-        {
-          type: 'VIEW',
-          props: {},
-          style: {},
-          children: [],
-          box: {
-            top: 1000,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            height: 0,
-            width: 200,
-            marginTop: 100,
-            marginBottom: 0,
-          },
-        },
-      ],
-      1000,
-      [],
+      500,
     );
 
     expect(result).toEqual(false);
@@ -377,26 +238,7 @@ describe('node shouldBreak', () => {
           marginBottom: 0,
         },
       },
-      [
-        {
-          type: 'VIEW',
-          props: {},
-          style: {},
-          children: [],
-          box: {
-            top: 900,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            height: 100,
-            width: 200,
-            marginTop: 0,
-            marginBottom: 100,
-          },
-        },
-      ],
-      1000,
-      [],
+      500,
     );
 
     expect(result).toEqual(false);
@@ -420,26 +262,7 @@ describe('node shouldBreak', () => {
           marginBottom: 0,
         },
       },
-      [
-        {
-          type: 'VIEW',
-          props: {},
-          style: {},
-          children: [],
-          box: {
-            top: 900,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            height: 200,
-            width: 200,
-            marginTop: 0,
-            marginBottom: 0,
-          },
-        },
-      ],
-      1000,
-      [],
+      500,
     );
 
     expect(result).toEqual(false);
@@ -463,45 +286,7 @@ describe('node shouldBreak', () => {
           marginBottom: 0,
         },
       },
-      [
-        {
-          type: 'VIEW',
-          props: {},
-          style: {},
-          children: [],
-          box: {
-            top: 900,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            height: 200,
-            width: 200,
-            marginTop: 0,
-            marginBottom: 0,
-          },
-        },
-      ],
-      1000,
-      [
-        {
-          type: 'VIEW',
-          props: {
-            fixed: true,
-          },
-          style: {},
-          children: [],
-          box: {
-            top: 900,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            height: 200,
-            width: 200,
-            marginTop: 0,
-            marginBottom: 0,
-          },
-        },
-      ],
+      500,
     );
 
     expect(result).toEqual(false);
@@ -525,26 +310,7 @@ describe('node shouldBreak', () => {
           marginBottom: 0,
         },
       },
-      [
-        {
-          type: 'VIEW',
-          props: {},
-          style: {},
-          children: [],
-          box: {
-            top: 900,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            height: 200,
-            width: 200,
-            marginTop: 0,
-            marginBottom: 0,
-          },
-        },
-      ],
-      1000,
-      [],
+      500,
     );
 
     expect(result).toEqual(false);
@@ -568,26 +334,7 @@ describe('node shouldBreak', () => {
           marginBottom: 0,
         },
       },
-      [
-        {
-          type: 'VIEW',
-          props: { fixed: true },
-          style: {},
-          children: [],
-          box: {
-            top: 900,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            height: 200,
-            width: 200,
-            marginTop: 0,
-            marginBottom: 0,
-          },
-        },
-      ],
-      1000,
-      [],
+      500,
     );
 
     expect(result).toEqual(false);
@@ -611,42 +358,7 @@ describe('node shouldBreak', () => {
           marginBottom: 0,
         },
       },
-      [
-        {
-          type: 'VIEW',
-          props: {},
-          style: {},
-          children: [],
-          box: {
-            top: 30,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            height: 70,
-            width: 200,
-            marginTop: 0,
-            marginBottom: 0,
-          },
-        },
-        {
-          type: 'VIEW',
-          props: {},
-          style: {},
-          children: [],
-          box: {
-            top: 130,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            height: 0,
-            width: 200,
-            marginTop: 30,
-            marginBottom: 0,
-          },
-        },
-      ],
-      811.89,
-      [],
+      781.89,
     );
 
     expect(result).toEqual(false);
@@ -670,42 +382,7 @@ describe('node shouldBreak', () => {
           marginBottom: 0,
         },
       },
-      [
-        {
-          type: 'VIEW',
-          props: {},
-          style: {},
-          children: [],
-          box: {
-            top: 30,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            height: 71,
-            width: 200,
-            marginTop: 0,
-            marginBottom: 0,
-          },
-        },
-        {
-          type: 'VIEW',
-          props: {},
-          style: {},
-          children: [],
-          box: {
-            top: 131,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            height: 0,
-            width: 200,
-            marginTop: 30,
-            marginBottom: 0,
-          },
-        },
-      ],
-      811.89,
-      [],
+      781.89,
     );
 
     expect(result).toEqual(false);
@@ -755,85 +432,7 @@ describe('node shouldBreak', () => {
           },
         ],
       },
-      [
-        {
-          type: 'TEXT',
-          box: {
-            paddingTop: 0,
-            paddingRight: 0,
-            paddingBottom: 0,
-            paddingLeft: 0,
-            marginTop: 550,
-            marginRight: 0,
-            marginBottom: 0,
-            marginLeft: 0,
-            borderTopWidth: 0,
-            borderRightWidth: 0,
-            borderBottomWidth: 0,
-            borderLeftWidth: 0,
-            top: 1354.679931640625,
-            right: 0,
-            bottom: 0,
-            left: 60,
-            width: 475.280029296875,
-            height: 19.799999237060547,
-          },
-          style: {
-            marginTop: 550,
-          },
-          props: {},
-          children: [
-            {
-              type: 'TEXT_INSTANCE',
-              value: 'Orphans example. Try changing prop value',
-            },
-          ],
-        },
-        {
-          type: 'TEXT',
-          box: {
-            paddingTop: 0,
-            paddingRight: 0,
-            paddingBottom: 0,
-            paddingLeft: 0,
-            marginTop: 12,
-            marginRight: 12,
-            marginBottom: 12,
-            marginLeft: 12,
-            borderTopWidth: 0,
-            borderRightWidth: 0,
-            borderBottomWidth: 0,
-            borderLeftWidth: 0,
-            top: 1386.47998046875,
-            right: 12,
-            bottom: 12,
-            left: 72,
-            width: 451.280029296875,
-            height: 250.8800048828125,
-          },
-          style: {
-            marginTop: 12,
-            marginRight: 12,
-            marginBottom: 12,
-            marginLeft: 12,
-            fontSize: 14,
-            textAlign: 'justify',
-            fontFamily: 'Times-Roman',
-          },
-          props: {
-            orphans: 4,
-          },
-          children: [
-            {
-              type: 'TEXT_INSTANCE',
-              value:
-                'En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor. Una olla de algo más vaca que carnero, salpicón las más noches, duelos y quebrantos los sábados, lentejas los viernes, algún palomino de añadidura los domingos, consumían las tres partes de su hacienda. El resto della concluían sayo de velarte, calzas de velludo para las fiestas con sus pantuflos de lo mismo, los días de entre semana se honraba con su vellori de lo más fino. Tenía en su casa una ama que pasaba de los cuarenta, y una sobrina que no llegaba a los veinte, y un mozo de campo y plaza, que así ensillaba el rocín como tomaba la podadera. Frisaba la edad de nuestro hidalgo con los cincuenta años, era de complexión recia, seco de carnes, enjuto de rostro; gran madrugador y amigo de la caza. Quieren decir que tenía el sobrenombre de Quijada o Quesada (que en esto hay alguna diferencia en los autores que deste caso escriben), aunque por conjeturas verosímiles se deja entender que se llama Quijana; pero esto importa poco a nuestro cuento; basta que en la narración dél no se salga un punto de la verdad',
-            },
-          ],
-        },
-      ],
-      781.89,
-      [],
+      228.090012207,
     );
 
     expect(result).toEqual(false);
@@ -857,26 +456,7 @@ describe('node shouldBreak', () => {
           marginBottom: 12,
         },
       },
-      [
-        {
-          type: 'TEXT',
-          props: {},
-          style: {},
-          children: [],
-          box: {
-            top: 868.67724609375,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            height: 247.8505859375,
-            width: 200,
-            marginTop: 12,
-            marginBottom: 12,
-          },
-        },
-      ],
-      776.89,
-      [],
+      339.6522070312,
     );
 
     expect(result).toEqual(false);
@@ -902,26 +482,7 @@ describe('node shouldBreak', () => {
           marginBottom: 0,
         },
       },
-      [], // no future siblings
-      1000,
-      [
-        {
-          type: 'VIEW',
-          props: {},
-          style: {},
-          children: [],
-          box: {
-            top: 0,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            height: 600,
-            width: 200,
-            marginTop: 0,
-            marginBottom: 0,
-          },
-        },
-      ],
+      400,
     );
 
     // endOfMinPresenceAhead = 600 + 200 + 0 + 300 = 1100 > 1000
@@ -948,26 +509,7 @@ describe('node shouldBreak', () => {
           marginBottom: 0,
         },
       },
-      [], // no future siblings
-      1000,
-      [
-        {
-          type: 'VIEW',
-          props: {},
-          style: {},
-          children: [],
-          box: {
-            top: 0,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            height: 400,
-            width: 200,
-            marginTop: 0,
-            marginBottom: 0,
-          },
-        },
-      ],
+      600,
     );
 
     // endOfMinPresenceAhead = 400 + 200 + 0 + 100 = 700 < 1000
@@ -992,43 +534,7 @@ describe('node shouldBreak', () => {
           marginBottom: 0,
         },
       },
-      [
-        {
-          type: 'VIEW',
-          props: { fixed: true },
-          style: {},
-          children: [],
-          box: {
-            top: 900,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            height: 50,
-            width: 200,
-            marginTop: 0,
-            marginBottom: 0,
-          },
-        },
-      ],
-      1000,
-      [
-        {
-          type: 'VIEW',
-          props: {},
-          style: {},
-          children: [],
-          box: {
-            top: 0,
-            right: 0,
-            bottom: 0,
-            left: 0,
-            height: 600,
-            width: 200,
-            marginTop: 0,
-            marginBottom: 0,
-          },
-        },
-      ],
+      400,
     );
 
     // All future siblings are fixed, so treated as no future siblings
@@ -1045,7 +551,7 @@ describe('node shouldBreak', () => {
       box: { top: 10, left: 0, right: 0, bottom: 0, width: 100, height: 20 },
     };
 
-    expect(shouldBreak(node, [], 100, [])).toBe(true);
+    expect(shouldBreak(node, 90)).toBe(true);
   });
 
   test('moves overflowing unwrappable content when fixed is explicitly false', () => {
@@ -1057,7 +563,7 @@ describe('node shouldBreak', () => {
       box: { top: 80, left: 0, right: 0, bottom: 0, width: 100, height: 30 },
     };
 
-    expect(shouldBreak(node, [], 100, [])).toBe(true);
+    expect(shouldBreak(node, 20)).toBe(true);
   });
 
   test('honors minPresenceAhead when fixed is explicitly false', () => {
@@ -1077,31 +583,6 @@ describe('node shouldBreak', () => {
       },
     };
 
-    expect(shouldBreak(node, [], 100, [node])).toBe(true);
-  });
-
-  test('includes future siblings whose fixed flag is explicitly false', () => {
-    const node = {
-      type: P.View,
-      props: { minPresenceAhead: 80 },
-      style: {},
-      children: [],
-      box: {
-        top: 20,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        width: 100,
-        height: 20,
-        marginBottom: 0,
-      },
-    };
-    const future = {
-      ...node,
-      props: { fixed: false },
-      box: { ...node.box, top: 50, height: 10 },
-    };
-
-    expect(shouldBreak(node, [future], 100, [node])).toBe(false);
+    expect(shouldBreak(node, 40)).toBe(true);
   });
 });

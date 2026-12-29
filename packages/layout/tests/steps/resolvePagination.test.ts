@@ -4,13 +4,25 @@ import FontStore from '@react-pdf/font';
 import { loadYoga } from '../../src/yoga';
 import resolvePagination from '../../src/steps/resolvePagination';
 import resolveDimensions from '../../src/steps/resolveDimensions';
-import { SafeDocumentNode } from '../../src/types';
+import resolveStyles from '../../src/steps/resolveStyles';
+import {
+  SafeDocumentNode,
+  SafeTextInstanceNode,
+  SafeTextNode,
+} from '../../src/types';
 
 const fontStore = new FontStore();
 
 // dimensions is required by pagination step and them are calculated here
 const calcLayout = (node: SafeDocumentNode) =>
   resolvePagination(resolveDimensions(node, fontStore), fontStore);
+
+// same as calcLayout, but resolves styles first like the real layout pipeline
+const calcStyledLayout = (node: SafeDocumentNode) =>
+  resolvePagination(
+    resolveDimensions(resolveStyles(node), fontStore),
+    fontStore,
+  );
 
 describe('pagination step', () => {
   test('should stretch absolute block to full page size', async () => {
@@ -61,6 +73,187 @@ describe('pagination step', () => {
 
     expect(page.box!.height).toBe(100);
     expect(view.box!.height).toBe(100);
+  });
+
+  test('should render page number', async () => {
+    const yoga = await loadYoga();
+
+    const layout = calcStyledLayout({
+      type: 'DOCUMENT',
+      yoga,
+      props: {},
+      children: [
+        {
+          type: 'PAGE',
+          props: {},
+          style: {
+            width: 100,
+            height: 100,
+          },
+          children: [
+            {
+              type: 'TEXT',
+              style: {},
+              props: {
+                fixed: true,
+                render: ({ pageNumber, totalPages }) => ({
+                  type: 'TEXT_INSTANCE',
+                  value: `${pageNumber}/${totalPages}`,
+                }),
+              },
+              children: [],
+            },
+            {
+              type: 'VIEW',
+              style: { height: 130 },
+              props: {},
+              children: [],
+            },
+          ],
+        },
+      ],
+    });
+
+    const pageNumber = (
+      layout.children[0]!.children![0].children[0]! as SafeTextInstanceNode
+    ).value!;
+    const pageNumber2 = (
+      layout.children[1]!.children![0].children[0]! as SafeTextInstanceNode
+    ).value!;
+
+    expect(pageNumber).toBe('1/2');
+    expect(pageNumber2).toBe('2/2');
+  });
+
+  test('should render page number inside view', async () => {
+    const yoga = await loadYoga();
+
+    const layout = calcStyledLayout({
+      type: 'DOCUMENT',
+      yoga,
+      props: {},
+      children: [
+        {
+          type: 'PAGE',
+          props: {},
+          style: {
+            width: 100,
+            height: 100,
+          },
+          children: [
+            {
+              type: 'VIEW',
+              props: {
+                fixed: true,
+              },
+              style: {},
+              children: [
+                {
+                  type: 'TEXT',
+                  style: {},
+                  props: {
+                    render: ({ pageNumber, totalPages }) => ({
+                      type: 'TEXT_INSTANCE',
+                      value: `${pageNumber}/${totalPages}`,
+                    }),
+                  },
+                  children: [],
+                },
+              ],
+            },
+            {
+              type: 'VIEW',
+              style: { height: 130 },
+              props: {},
+              children: [],
+            },
+          ],
+        },
+      ],
+    });
+
+    const pageNumber = (
+      layout.children[0]!.children![0].children![0]
+        .children[0]! as SafeTextInstanceNode
+    ).value!;
+    const pageNumber2 = (
+      layout.children[1]!.children![0].children![0]
+        .children[0]! as SafeTextInstanceNode
+    ).value!;
+
+    expect(pageNumber).toBe('1/2');
+    expect(pageNumber2).toBe('2/2');
+  });
+
+  test('should render page number with line height', async () => {
+    const yoga = await loadYoga();
+
+    const layout = calcStyledLayout({
+      type: 'DOCUMENT',
+      yoga,
+      props: {},
+      children: [
+        {
+          type: 'PAGE',
+          props: {},
+          style: {
+            width: 100,
+            height: 100,
+          },
+          children: [
+            {
+              type: 'TEXT',
+              style: { lineHeight: 1.3, fontSize: 18 },
+              props: {
+                render: () => ({ type: 'TEXT_INSTANCE', value: 'test' }),
+              },
+              children: [],
+            },
+          ],
+        },
+      ],
+    });
+
+    const textNode = layout.children[0]!.children![0]! as SafeTextNode;
+
+    expect(textNode.style.lineHeight).toBe(18 * 1.3);
+  });
+
+  test('should render page number with line height 2', async () => {
+    const yoga = await loadYoga();
+
+    const layout = calcStyledLayout({
+      type: 'DOCUMENT',
+      yoga,
+      props: {},
+      children: [
+        {
+          type: 'PAGE',
+          props: {},
+          style: {
+            width: 100,
+            height: 100,
+          },
+          children: [
+            {
+              type: 'TEXT',
+              style: { lineHeight: 1.3, fontSize: 18 },
+              props: {},
+              children: [
+                {
+                  type: 'TEXT_INSTANCE',
+                  value: 'test',
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    });
+
+    const textNode = layout.children[0]!.children![0]! as SafeTextNode;
+
+    expect(textNode.style.lineHeight).toBe(18 * 1.3);
   });
 
   test('should force new height for split nodes', async () => {

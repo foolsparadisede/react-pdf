@@ -1,15 +1,17 @@
 import * as P from '@react-pdf/primitives';
-import { castArray, omit } from '@react-pdf/fns';
+import { castArray, compose, omit } from '@react-pdf/fns';
 import FontStore from '@react-pdf/font';
 
 import isFixed from '../node/isFixed';
 import splitText from '../text/splitText';
 import splitNode from '../node/splitNode';
 import canNodeWrap from '../node/getWrap';
-import getWrapArea from '../page/getWrapArea';
 import getContentArea from '../page/getContentArea';
 import shouldNodeBreak from '../node/shouldBreak';
-import relayoutPage from './relayoutPage';
+import resolveTextLayout from './resolveTextLayout';
+import resolveFloats from './resolveFloats';
+import resolveInheritance from './resolveInheritance';
+import { resolvePageDimensions } from './resolveDimensions';
 import {
   DynamicPageProps,
   SafeDocumentNode,
@@ -23,13 +25,8 @@ import {
 
 const isText = (node: SafeNode): node is SafeTextNode => node.type === P.Text;
 
-// Prevent splitting elements by low decimal numbers
-const SAFETY_THRESHOLD = 0.001;
-
 const assingChildren = <T>(children: SafeNode[], node: T): T =>
   Object.assign({}, node, { children });
-
-const getTop = (node: SafeNode) => node.box?.top || 0;
 
 const allFixed = (nodes: SafeNode[]) => nodes.every(isFixed);
 
@@ -38,6 +35,16 @@ const isDynamic = (
 ): node is SafeLinkNode | SafeTextNode | SafeViewNode => {
   return node.props && 'render' in node.props && !!node.props.render;
 };
+
+// Styles are already resolved before pagination, so they are not resolved again
+// here. Running resolvePageStyles a second time would e.g. multiply relative
+// line heights by the font size twice.
+const relayoutPage = compose(
+  resolveTextLayout,
+  resolveFloats,
+  resolvePageDimensions,
+  resolveInheritance,
+);
 
 const warnUnavailableSpace = (node: SafeNode) => {
   console.warn(
@@ -49,23 +56,22 @@ const splitNodes = (height: number, contentArea: number, nodes: SafeNode[]) => {
   const currentChildren: SafeNode[] = [];
   const nextChildren: SafeNode[] = [];
 
+  const fixedNodes = nodes.filter(isFixed);
+  const fixedNodesHeight = fixedNodes.reduce(
+    (acc, node) =>
+      node.box.height +
+      (+node.box.marginBottom || 0) +
+      (+node.box.marginTop || 0) +
+      acc,
+    0,
+  );
+
+  let remainingSpace = height - fixedNodesHeight;
+
   for (let i = 0; i < nodes.length; i += 1) {
     const child = nodes[i];
     const futureNodes = nodes.slice(i + 1);
     const futureFixedNodes = futureNodes.filter(isFixed);
-
-    const nodeTop = getTop(child);
-    const nodeHeight = child.box.height;
-    const isOutside = height <= nodeTop;
-    const shouldBreak = shouldNodeBreak(
-      child,
-      futureNodes,
-      height,
-      currentChildren,
-    );
-    const shouldSplit = height + SAFETY_THRESHOLD < nodeTop + nodeHeight;
-    const canWrap = canNodeWrap(child);
-    const fitsInsidePage = nodeHeight <= contentArea;
 
     if (isFixed(child)) {
       nextChildren.push(child);
@@ -73,22 +79,11 @@ const splitNodes = (height: number, contentArea: number, nodes: SafeNode[]) => {
       continue;
     }
 
-    if (isOutside) {
-      const box = Object.assign({}, child.box, { top: child.box.top - height });
-      const next = Object.assign({}, child, { box });
-      nextChildren.push(next);
-      continue;
-    }
+    remainingSpace -= child.box.marginTop;
+    remainingSpace -= child.box.marginBottom;
 
-    if (!fitsInsidePage && !canWrap) {
-      currentChildren.push(child);
-      nextChildren.push(...futureNodes);
-      warnUnavailableSpace(child);
-      break;
-    }
-
-    if (shouldBreak) {
-      const box = Object.assign({}, child.box, { top: child.box.top - height });
+    if (shouldNodeBreak(child, remainingSpace)) {
+      const box = Object.assign({}, child.box, { top: 0 });
       const props = Object.assign({}, child.props, {
         wrap: true,
         break: false,
@@ -100,52 +95,49 @@ const splitNodes = (height: number, contentArea: number, nodes: SafeNode[]) => {
       break;
     }
 
-    if (shouldSplit) {
-      const [currentChild, nextChild] = split(child, height, contentArea);
+    if (remainingSpace >= child.box.height) {
+      currentChildren.push(child);
+      remainingSpace -= child.box.height;
+      continue;
+    }
 
-      // All children are moved to the next page, it doesn't make sense to show the parent on the current page
-      if (child.children.length > 0 && currentChild.children.length === 0) {
-        // But if the current page is empty then we can just include the parent on the current page.
-        // Fixed nodes don't count: they come back on every page, so moving the parent would repeat forever
-        if (allFixed(currentChildren)) {
-          currentChildren.push(child, ...futureFixedNodes);
-          nextChildren.push(...futureNodes);
-        } else {
-          const box = Object.assign({}, child.box, {
-            top: child.box.top - height,
-          });
-          const next = Object.assign({}, child, { box });
-
-          currentChildren.push(...futureFixedNodes);
-          nextChildren.push(next, ...futureNodes);
-        }
-        break;
-      }
+    if (canNodeWrap(child)) {
+      const [currentChild, nextChild] = split(
+        child,
+        remainingSpace,
+        contentArea,
+      );
 
       if (currentChild) currentChildren.push(currentChild);
       if (nextChild) nextChildren.push(nextChild);
 
+      currentChildren.push(...futureFixedNodes);
+      nextChildren.push(...futureNodes);
+
+      break;
+    }
+
+    if (child.box.height > contentArea) {
+      warnUnavailableSpace(child);
       continue;
     }
 
-    currentChildren.push(child);
+    nextChildren.push(child);
   }
 
   return [currentChildren, nextChildren];
 };
 
-const splitChildren = (height: number, contentArea: number, node: SafeNode) => {
-  const children = node.children || [];
-  const availableHeight = height - getTop(node);
-  return splitNodes(availableHeight, contentArea, children);
-};
-
 const splitView = (node: SafeNode, height: number, contentArea: number) => {
   const [currentNode, nextNode] = splitNode(node, height);
-  const [currentChilds, nextChildren] = splitChildren(
-    height,
+  const [currentChilds, nextChildren] = splitNodes(
+    height -
+      currentNode.box.paddingBottom -
+      currentNode.box.paddingTop -
+      currentNode.box.borderTopWidth -
+      currentNode.box.borderBottomWidth,
     contentArea,
-    node,
+    node.children || [],
   );
 
   return [
@@ -211,19 +203,17 @@ const splitPage = (
   fontStore: FontStore,
   yoga: YogaInstance,
 ): SafePageNode[] => {
-  const wrapArea = getWrapArea(page);
   const contentArea = getContentArea(page);
   const dynamicPage = resolveDynamicPage({ pageNumber }, page, fontStore, yoga);
   const height = page.style.height;
 
   const [currentChilds, nextChilds] = splitNodes(
-    wrapArea,
+    contentArea,
     contentArea,
     dynamicPage.children,
   );
 
   const relayout = (node: SafePageNode): SafePageNode =>
-    // @ts-expect-error rework pagination
     relayoutPage(node, fontStore, yoga) as SafePageNode;
 
   const currentBox = { ...page.box, height };

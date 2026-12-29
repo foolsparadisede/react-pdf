@@ -2,14 +2,10 @@ import { isNil } from '@react-pdf/fns';
 
 import { SafeNode } from '../types';
 
-const getTop = (node: SafeNode) => node.box?.top || 0;
-
 const hasFixedHeight = (node: SafeNode) => !isNil(node.style?.height);
 
 const splitNode = (node: SafeNode, height: number) => {
   if (!node) return [null, null];
-
-  const nodeTop = getTop(node);
 
   const current: SafeNode = Object.assign({}, node, {
     box: {
@@ -19,18 +15,15 @@ const splitNode = (node: SafeNode, height: number) => {
     style: {
       ...node.style,
       marginBottom: 0,
-      paddingBottom: 0,
       borderBottomWidth: 0,
       borderBottomLeftRadius: 0,
       borderBottomRightRadius: 0,
     },
   });
 
-  current.style.height = height - nodeTop;
+  current.style.height = height;
 
-  const nextHeight = hasFixedHeight(node)
-    ? node.box.height - (height - nodeTop)
-    : null;
+  const nextHeight = hasFixedHeight(node) ? node.box.height - height : null;
 
   const next: SafeNode = Object.assign({}, node, {
     box: {
@@ -41,7 +34,6 @@ const splitNode = (node: SafeNode, height: number) => {
     style: {
       ...node.style,
       marginTop: 0,
-      paddingTop: 0,
       borderTopWidth: 0,
       borderTopLeftRadius: 0,
       borderTopRightRadius: 0,

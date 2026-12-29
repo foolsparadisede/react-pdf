@@ -1,4 +1,5 @@
 import scripts from './scripts';
+import breakPadding from './break-padding';
 import duplicatedImages from './duplicated-images';
 import ellipsis from './ellipsis';
 import emoji from './emoji';
@@ -32,6 +33,7 @@ import tailwind from './tailwind';
 
 const EXAMPLES = [
   scripts,
+  breakPadding,
   duplicatedImages,
   ellipsis,
   emoji,

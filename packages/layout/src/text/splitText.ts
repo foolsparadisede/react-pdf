@@ -3,11 +3,10 @@ import heightAtLineIndex from './heightAtLineIndex';
 import { SafeTextNode } from '../types';
 
 const getLineBreak = (node: SafeTextNode, height: number) => {
-  const top = node.box?.top || 0;
   const widows = node.props.widows || 2;
   const orphans = node.props.orphans || 2;
   const linesQuantity = node.lines.length;
-  const slicedLine = lineIndexAtHeight(node, height - top);
+  const slicedLine = lineIndexAtHeight(node, height);
 
   if (slicedLine === 0) {
     return 0;
@@ -67,7 +66,6 @@ const splitText = (node: SafeTextNode, height: number) => {
     style: {
       ...node.style,
       marginTop: 0,
-      paddingTop: 0,
       borderTopWidth: 0,
       borderTopLeftRadius: 0,
       borderTopRightRadius: 0,

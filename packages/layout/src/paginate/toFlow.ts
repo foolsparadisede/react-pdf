@@ -6,7 +6,11 @@ import isFixed from '../node/isFixed';
 import renderDynamic from '../node/renderDynamic';
 import relayoutPage from '../steps/relayoutPage';
 import splitBox from '../node/splitBox';
-import { ZERO_BOTTOM_BOX, ZERO_TOP_BOX } from '../node/splitEdges';
+import {
+  ZERO_BOTTOM_BOX,
+  ZERO_TOP_BOX,
+  ZERO_TOP_STYLE,
+} from '../node/splitEdges';
 import splitText from '../text/splitText';
 import hasDynamic from '../node/hasDynamic';
 import isDynamic from '../node/isDynamic';
@@ -50,13 +54,17 @@ const splitTextLeaf =
   (availHeight) => {
     if (availHeight <= 0) return null;
 
-    const [current, next] = splitText(node, availHeight + boxTop(node));
+    const [current, next] = splitText(node, availHeight);
 
     if (!current.lines?.length || !next.lines?.length) return null;
 
     return [
       leafOf({ ...current, box: { ...current.box, ...ZERO_BOTTOM_BOX } }),
-      leafOf({ ...next, box: { ...next.box, ...ZERO_TOP_BOX } }),
+      leafOf({
+        ...next,
+        box: { ...next.box, ...ZERO_TOP_BOX },
+        style: { ...next.style, ...ZERO_TOP_STYLE },
+      }),
     ];
   };
 
